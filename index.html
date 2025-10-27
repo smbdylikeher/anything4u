@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maaf ya Eren 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, #E3F2FD, #BBDEFB, #90CAF9);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Animasi Awan */
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+            opacity: 0.7;
+            animation: float-cloud linear infinite;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 100px;
+        }
+
+        .cloud1 {
+            width: 100px;
+            height: 40px;
+            top: 20%;
+            left: -120px;
+            animation-duration: 30s;
+        }
+
+        .cloud1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud1::after {
+            width: 60px;
+            height: 40px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud2 {
+            width: 120px;
+            height: 50px;
+            top: 40%;
+            left: -150px;
+            animation-duration: 35s;
+            animation-delay: 5s;
+        }
+
+        .cloud2::before {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            left: 15px;
+        }
+
+        .cloud2::after {
+            width: 70px;
+            height: 50px;
+            top: -20px;
+            right: 15px;
+        }
+
+        .cloud3 {
+            width: 80px;
+            height: 35px;
+            top: 60%;
+            left: -100px;
+            animation-duration: 25s;
+            animation-delay: 10s;
+        }
+
+        .cloud3::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 10px;
+        }
+
+        .cloud3::after {
+            width: 50px;
+            height: 35px;
+            top: -15px;
+            right: 10px;
+        }
+
+        .cloud4 {
+            width: 110px;
+            height: 45px;
+            top: 15%;
+            left: -130px;
+            animation-duration: 40s;
+            animation-delay: 15s;
+        }
+
+        .cloud4::before {
+            width: 55px;
+            height: 55px;
+            top: -28px;
+            left: 12px;
+        }
+
+        .cloud4::after {
+            width: 65px;
+            height: 45px;
+            top: -18px;
+            right: 12px;
+        }
+
+        @keyframes float-cloud {
+            0% {
+                left: -150px;
+            }
+            100% {
+                left: 110%;
+            }
+        }
+
+        /* Container Utama */
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 20px;
+            max-width: 90%;
+        }
+
+        /* Ilustrasi Kucing Imut */
+        .cat-illustration {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 30px;
+            animation: shy-bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes shy-bounce {
+            0%, 100% {
+                transform: translateY(0) rotate(-2deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+        }
+
+        /* Teks Maaf */
+        .apology-text {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 30px 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: inline-block;
+        }
+
+        .apology-text p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: #333;
+            font-weight: 400;
+        }
+
+        .word-maaf {
+            color: #FF6B9D;
+            font-weight: 600;
+            display: inline-block;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-3px) rotate(-2deg); }
+            75% { transform: translateX(3px) rotate(2deg); }
+        }
+
+        .name {
+            color: #FF6B9D;
+            font-weight: 600;
+        }
+
+        /* Hati Animasi */
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: float-up 4s ease-in forwards;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(0);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(-50px) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-120vh) scale(0.5);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .apology-text p {
+                font-size: 1.1rem;
+                line-height: 1.7;
+            }
+
+            .apology-text {
+                padding: 25px 30px;
+            }
+
+            .cat-illustration {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Awan Bergerak -->
+    <div class="clouds">
+        <div class="cloud cloud1"></div>
+        <div class="cloud cloud2"></div>
+        <div class="cloud cloud3"></div>
+        <div class="cloud cloud4"></div>
+    </div>
+
+    <!-- Container Hati -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        <!-- Ilustrasi Kucing Malu -->
+        <div class="cat-illustration">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tubuh Kucing -->
+                <ellipse cx="100" cy="130" rx="50" ry="45" fill="#FFB6C1"/>
+                
+                <!-- Kepala -->
+                <circle cx="100" cy="80" r="45" fill="#FFB6C1"/>
+                
+                <!-- Telinga Kiri -->
+                <path d="M 70 55 L 60 30 L 85 50 Z" fill="#FFB6C1"/>
+                <path d="M 70 55 L 65 35 L 82 52 Z" fill="#FFC0CB"/>
+                
+                <!-- Telinga Kanan -->
+                <path d="M 130 55 L 140 30 L 115 50 Z" fill="#FFB6C1"/>
+                <path d="M 130 55 L 135 35 L 118 52 Z" fill="#FFC0CB"/>
+                
+                <!-- Mata Kiri (sedih) -->
+                <circle cx="85" cy="75" r="4" fill="#333"/>
+                <path d="M 78 70 Q 85 67 92 70" stroke="#333" stroke-width="2" fill="none"/>
+                
+                <!-- Mata Kanan (sedih) -->
+                <circle cx="115" cy="75" r="4" fill="#333"/>
+                <path d="M 108 70 Q 115 67 122 70" stroke="#333" stroke-width="2" fill="none"/>
+                
+                <!-- Air Mata -->
+                <circle cx="84" cy="85" r="3" fill="#64B5F6" opacity="0.7">
+                    <animate attributeName="cy" values="85;95;85" dur="1.5s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.7;0;0.7" dur="1.5s" repeatCount="indefinite"/>
+                </circle>
+                
+                <!-- Hidung -->
+                <circle cx="100" cy="88" r="3" fill="#FF69B4"/>
+                
+                <!-- Mulut (sedih) -->
+                <path d="M 100 90 Q 95 93 90 92 M 100 90 Q 105 93 110 92" stroke="#333" stroke-width="2" fill="none"/>
+                
+                <!-- Pipi Merah -->
+                <ellipse cx="70" cy="85" rx="8" ry="5" fill="#FF69B4" opacity="0.4"/>
+                <ellipse cx="130" cy="85" rx="8" ry="5" fill="#FF69B4" opacity="0.4"/>
+                
+                <!-- Kaki -->
+                <ellipse cx="80" cy="160" rx="12" ry="18" fill="#FFB6C1"/>
+                <ellipse cx="120" cy="160" rx="12" ry="18" fill="#FFB6C1"/>
+                
+                <!-- Ekor (melambaikan) -->
+                <path d="M 145 130 Q 170 120 175 100" stroke="#FFB6C1" stroke-width="15" fill="none" stroke-linecap="round">
+                    <animateTransform
+                        attributeName="transform"
+                        type="rotate"
+                        from="0 145 130"
+                        to="15 145 130"
+                        dur="1s"
+                        repeatCount="indefinite"
+                        direction="alternate"/>
+                </path>
+            </svg>
+        </div>
+
+        <!-- Teks Permintaan Maaf -->
+        <div class="apology-text">
+            <p>
+                Mau bilang <span class="word-maaf">maaf</span>, <span class="name">Ferdi</span> udah buat <span class="name">Eren</span> badmood 😔<br>
+                Cheer up lagi ya, <span class="name">Eren</span> 💖
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartEmojis = ['💖', '💞', '💗', '💓', '🍥', '✨', '💕'];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.bottom = '0';
+            heart.style.animationDelay = Math.random() * 1 + 's';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Mulai animasi hati setelah 3 detik
+        setTimeout(() => {
+            setInterval(createHeart, 500);
+        }, 3000);
+    </script>
+</body>
+</html>
